@@ -1,0 +1,504 @@
+DBMS LAB INTERNAL QUESTION PAPER – COMPLETE SQL ANSWERS
+
+All answers follow the table and column names in the uploaded PDF. Run
+the CREATE TABLE statements separately if your lab requires table
+creation. The queries below assume the tables already exist.
+
+SET 1 – TEAMS AND PLAYERS
+
+1.  SELECT * FROM Players;
+2.  SELECT * FROM Teams WHERE Country IN (‘India’, ‘Australia’);
+3.  SELECT * FROM Players WHERE Runs BETWEEN 400 AND 600;
+4.  SELECT PlayerName, Runs FROM Players WHERE Role = ‘Batsman’;
+5.  SELECT * FROM Players WHERE Matches > 12 AND Wickets < 10;
+6.  SELECT * FROM Players WHERE PlayerName LIKE ‘%an%’;
+7.  SELECT * FROM Players WHERE Runs < (SELECT AVG(Runs) FROM Players);
+8.  SELECT * FROM Teams WHERE Country IN (SELECT DISTINCT Country FROM
+    Teams WHERE Country IN (‘India’, ‘Australia’, ‘Sri Lanka’));
+9.  SELECT COUNT(DISTINCT Role) AS DistinctRoles FROM Players;
+10. SELECT COUNT(*) AS TotalPlayers FROM Players;
+11. SELECT Role, COUNT(PlayerID) AS RoleCount FROM Players GROUP BY
+    Role;
+12. SELECT TeamID FROM Players GROUP BY TeamID HAVING SUM(Runs) > 1000;
+13. SELECT P.*, T.TeamName, T.Coach, T.Country FROM Players P INNER JOIN
+    Teams T ON P.TeamID = T.TeamID;
+14. SELECT P.*, T.TeamName, T.Coach, T.Country FROM Players P LEFT JOIN
+    Teams T ON P.TeamID = T.TeamID;
+15. SELECT T.*, P.PlayerID, P.PlayerName, P.Role, P.Runs, P.Wickets,
+    P.Matches FROM Players P RIGHT JOIN Teams T ON P.TeamID = T.TeamID;
+16. SELECT PlayerName FROM Players WHERE Role = ‘Batsman’ UNION SELECT
+    PlayerName FROM Players WHERE Role = ‘Bowler’;
+17. SELECT PlayerName FROM Players WHERE Role = ‘Batsman’ UNION ALL
+    SELECT PlayerName FROM Players WHERE Role = ‘Bowler’;
+18. SELECT * FROM Players WHERE Role <> ‘Bowler’;
+19. SELECT * FROM Players ORDER BY Runs DESC;
+20. SELECT MAX(Runs) AS MaximumRuns, MIN(Runs) AS MinimumRuns, AVG(Runs)
+    AS AverageRuns FROM Players;
+21. SELECT * FROM Teams WHERE Country IN (‘India’, ‘Sri Lanka’,
+    ‘Australia’);
+22. SELECT * FROM Players WHERE Runs > ALL (SELECT Runs FROM Players
+    WHERE Role = ‘Bowler’);
+23. SELECT * FROM Players WHERE Runs > (SELECT AVG(Runs) FROM Players
+    WHERE Role = ‘Batsman’);
+24. SELECT * FROM Players WHERE Runs > 500 AND Matches < 14;
+25. SELECT * FROM Players WHERE NOT Role = ‘Bowler’;
+26. SELECT * FROM Players WHERE Role LIKE ‘%man%’;
+27. SELECT TeamID, SUM(Runs) AS TotalRuns FROM Players GROUP BY TeamID;
+28. SELECT T.TeamID, T.TeamName FROM Teams T INNER JOIN Players P ON
+    T.TeamID = P.TeamID GROUP BY T.TeamID, T.TeamName HAVING
+    AVG(P.Runs) > 400;
+
+ER DIAGRAM – SET 1 Entities and attributes: - TEAMS(TeamID [PK],
+TeamName, Coach, Country) - PLAYERS(PlayerID [PK], PlayerName, Role,
+TeamID [FK], Runs, Wickets, Matches) Relationship: - One TEAM has many
+PLAYERS. - Each PLAYER belongs to one TEAM. Cardinality: TEAMS 1 : N
+PLAYERS. Diagram (text form): TEAMS(TeamID PK, TeamName, Coach, Country)
+1 ——– has ——– N PLAYERS(PlayerID PK, PlayerName, Role, TeamID FK, Runs,
+Wickets, Matches)
+
+SET 2 – ROOMS AND GUESTS
+
+1.  SELECT * FROM Rooms;
+2.  SELECT * FROM Guests WHERE City IN (‘Hyderabad’, ‘Delhi’);
+3.  SELECT * FROM Rooms WHERE Price BETWEEN 2000 AND 4000;
+4.  SELECT RoomType, Price FROM Rooms WHERE Status = ‘Available’;
+5.  SELECT G.* FROM Guests G INNER JOIN Rooms R ON G.RoomID = R.RoomID
+    WHERE R.Price > 3000;
+6.  SELECT * FROM Guests WHERE GuestName LIKE ‘%a%’;
+7.  SELECT * FROM Rooms WHERE Price < (SELECT AVG(Price) FROM Rooms);
+8.  SELECT * FROM Guests WHERE RoomID IN (SELECT RoomID FROM Rooms WHERE
+    Status = ‘Available’);
+9.  SELECT COUNT(DISTINCT RoomType) AS DistinctRoomTypes FROM Rooms;
+10. SELECT COUNT(*) AS TotalRooms FROM Rooms;
+11. SELECT RoomType, COUNT(*) AS RoomCount FROM Rooms GROUP BY RoomType;
+12. SELECT RoomType FROM Rooms GROUP BY RoomType HAVING COUNT(*) > 2;
+13. SELECT G.*, R.RoomType, R.Price, R.Status FROM Guests G INNER JOIN
+    Rooms R ON G.RoomID = R.RoomID;
+14. SELECT R.*, G.GuestID, G.GuestName, G.City FROM Rooms R LEFT JOIN
+    Guests G ON R.RoomID = G.RoomID;
+15. SELECT G.*, R.RoomType, R.Price, R.Status FROM Rooms R RIGHT JOIN
+    Guests G ON R.RoomID = G.RoomID;
+16. SELECT RoomType FROM Rooms WHERE RoomType = ‘Suite’ UNION SELECT
+    RoomType FROM Rooms WHERE RoomType = ‘Deluxe’;
+17. SELECT * FROM Rooms WHERE RoomType = ‘Single’ UNION ALL SELECT *
+    FROM Rooms WHERE RoomType = ‘Double’;
+18. SELECT * FROM Rooms WHERE Status <> ‘Booked’;
+19. SELECT * FROM Rooms ORDER BY Price DESC;
+20. SELECT MAX(Price) AS MaximumPrice, MIN(Price) AS MinimumPrice,
+    AVG(Price) AS AveragePrice FROM Rooms;
+21. SELECT * FROM Guests WHERE City IN (‘Mumbai’, ‘Pune’, ‘Chennai’);
+22. SELECT RoomID, RoomType, Status FROM Rooms WHERE RoomType <>
+    ‘Single’;
+
+ER DIAGRAM – SET 2 Entities and attributes: - ROOMS(RoomID [PK],
+RoomType, Price, Status) - GUESTS(GuestID [PK], GuestName, City, RoomID
+[FK]) Relationship: - One ROOM is assigned to one GUEST in the supplied
+data model, and each GUEST is assigned to one ROOM. - Conceptually, if
+rooms can be booked by different guests at different times, a separate
+BOOKING entity is needed. The supplied tables do not contain booking
+history. Cardinality in the supplied current-booking model: ROOMS 1 : 1
+GUESTS (RoomID in Guests should be UNIQUE if enforcing this). Diagram:
+ROOMS(RoomID PK, RoomType, Price, Status) 1 ——– assigned to ——– 1
+GUESTS(GuestID PK, GuestName, City, RoomID FK)
+
+SET 3 – PRODUCTS AND SALES
+
+1.  SELECT * FROM Products;
+2.  SELECT * FROM Sales WHERE City IN (‘Hyderabad’, ‘Chennai’);
+3.  SELECT * FROM Products WHERE Price BETWEEN 5000 AND 40000;
+4.  SELECT ProductName, Price FROM Products WHERE Category =
+    ‘Electronics’;
+5.  SELECT * FROM Sales WHERE QuantitySold > 2;
+6.  SELECT * FROM Sales WHERE CustomerName LIKE ‘%a%’;
+7.  SELECT * FROM Products WHERE Price > (SELECT AVG(Price) FROM
+    Products);
+8.  SELECT * FROM Sales WHERE ProductID IN (SELECT ProductID FROM
+    Products WHERE Category = ‘Appliances’);
+9.  SELECT COUNT(DISTINCT Category) AS DistinctCategories FROM Products;
+10. SELECT COUNT(*) AS TotalProducts FROM Products;
+11. SELECT Category, SUM(Quantity) AS TotalQuantity FROM Products GROUP
+    BY Category;
+12. SELECT Category FROM Products GROUP BY Category HAVING
+    SUM(Quantity) > 20;
+13. SELECT S.CustomerName, S.City, P.ProductName, S.QuantitySold,
+    S.SaleDate FROM Sales S INNER JOIN Products P ON S.ProductID =
+    P.ProductID;
+14. SELECT P.*, S.SaleID, S.CustomerName, S.City, S.QuantitySold,
+    S.SaleDate FROM Products P LEFT JOIN Sales S ON P.ProductID =
+    S.ProductID;
+15. SELECT S.*, P.ProductName, P.Price, P.Quantity, P.Category FROM
+    Products P RIGHT JOIN Sales S ON P.ProductID = S.ProductID;
+16. SELECT ProductName FROM Products WHERE ProductName = ‘Laptop’ UNION
+    SELECT ProductName FROM Products WHERE ProductName = ‘Mobile’;
+17. SELECT * FROM Products WHERE Category = ‘Electronics’ UNION ALL
+    SELECT * FROM Products WHERE Category = ‘Appliances’;
+18. SELECT * FROM Products WHERE Category <> ‘Kitchen’;
+19. SELECT * FROM Products ORDER BY Price DESC;
+20. SELECT MAX(Price) AS MaximumPrice, MIN(Price) AS MinimumPrice,
+    AVG(Price) AS AveragePrice FROM Products;
+21. SELECT * FROM Sales WHERE City IN (‘Mumbai’, ‘Pune’, ‘Delhi’);
+22. SELECT * FROM Sales WHERE SaleDate BETWEEN ‘2024-02-01’ AND
+    ‘2024-06-30’;
+23. SELECT City, SUM(QuantitySold) AS TotalSales FROM Sales GROUP BY
+    City;
+24. SELECT City FROM Sales GROUP BY City HAVING SUM(QuantitySold) > 2;
+25. SELECT * FROM Sales WHERE QuantitySold < ALL (SELECT Quantity FROM
+    Products WHERE Category = ‘Appliances’);
+
+ER DIAGRAM – SET 3 Entities and attributes: - PRODUCTS(ProductID [PK],
+ProductName, Price, Quantity, Category) - SALES(SaleID [PK],
+CustomerName, City, ProductID [FK], QuantitySold, SaleDate)
+Relationship: - One PRODUCT can appear in many SALES records. - Each
+SALES record refers to one PRODUCT. Cardinality: PRODUCTS 1 : N SALES.
+Diagram: PRODUCTS(ProductID PK, ProductName, Price, Quantity, Category)
+1 ——– sold in ——– N SALES(SaleID PK, CustomerName, City, ProductID FK,
+QuantitySold, SaleDate)
+
+SET 4 – ENGINEER AND ROBOT
+
+1.  SELECT * FROM Robot;
+2.  SELECT * FROM Engineer WHERE Specialization IN (‘Automation’, ‘AI
+    Robotics’);
+3.  SELECT * FROM Robot WHERE Cost BETWEEN 40000 AND 80000;
+4.  SELECT RobotName, Cost FROM Robot WHERE Function = ‘Assembly’;
+5.  SELECT * FROM Robot WHERE Cost > 50000 AND Function LIKE ‘%AI%’;
+6.  SELECT * FROM Engineer WHERE Experience > 4;
+7.  SELECT * FROM Robot WHERE RobotName LIKE ‘%Bot%’;
+8.  SELECT * FROM Robot WHERE Cost < (SELECT AVG(Cost) FROM Robot);
+9.  SELECT * FROM Engineer WHERE Specialization IN (SELECT
+    Specialization FROM Engineer WHERE Specialization IN (‘Automation’,
+    ‘AI Robotics’));
+10. SELECT COUNT(DISTINCT Specialization) AS DistinctSpecializations
+    FROM Engineer;
+11. SELECT Function, COUNT(RobotID) AS RobotCount FROM Robot GROUP BY
+    Function;
+12. SELECT Function FROM Robot GROUP BY Function HAVING SUM(Cost) >
+    100000;
+13. SELECT R.*, E.EngineerName, E.Experience, E.Specialization FROM
+    Robot R INNER JOIN Engineer E ON R.EngineerID = E.EngineerID;
+14. SELECT R.*, E.EngineerName, E.Experience, E.Specialization FROM
+    Robot R LEFT JOIN Engineer E ON R.EngineerID = E.EngineerID;
+15. SELECT E.*, R.RobotID, R.RobotName, R.Function, R.Cost FROM Robot R
+    RIGHT JOIN Engineer E ON R.EngineerID = E.EngineerID;
+16. SELECT RobotName FROM Robot WHERE Function = ‘Assembly’ UNION SELECT
+    RobotName FROM Robot WHERE Function = ‘AI Assistance’;
+17. SELECT RobotName FROM Robot WHERE Function = ‘Assembly’ UNION ALL
+    SELECT RobotName FROM Robot WHERE Function = ‘AI Assistance’;
+18. SELECT * FROM Robot WHERE Function <> ‘Transport’;
+19. SELECT * FROM Robot ORDER BY Cost DESC;
+20. SELECT MAX(Cost) AS MaximumCost, MIN(Cost) AS MinimumCost, AVG(Cost)
+    AS AverageCost FROM Robot;
+21. SELECT * FROM Engineer WHERE Experience IN (3, 4, 5);
+22. SELECT * FROM Robot WHERE Cost > ALL (SELECT Cost FROM Robot WHERE
+    Function = ‘Transport’);
+23. SELECT * FROM Robot WHERE Cost > (SELECT AVG(Cost) FROM Robot WHERE
+    Function = ‘Assembly’);
+24. SELECT * FROM Robot WHERE Cost > 60000 AND Function LIKE
+    ‘%Security%’;
+25. SELECT * FROM Robot WHERE NOT Function = ‘Transport’;
+26. SELECT * FROM Robot WHERE Function LIKE ‘%AI%’;
+27. SELECT Function, SUM(Cost) AS TotalCost FROM Robot GROUP BY
+    Function;
+
+ER DIAGRAM – SET 4 Entities and attributes: - ENGINEER(EngineerID [PK],
+EngineerName, Experience, Specialization) - ROBOT(RobotID [PK],
+RobotName, Function, EngineerID [FK], Cost) Relationship: - One ENGINEER
+can design many ROBOTS. - Each ROBOT is associated with one ENGINEER.
+Cardinality: ENGINEER 1 : N ROBOT. Diagram: ENGINEER(EngineerID PK,
+EngineerName, Experience, Specialization) 1 ——– designs ——– N
+ROBOT(RobotID PK, RobotName, Function, EngineerID FK, Cost)
+
+SET 5 – TECHNOLOGIES AND DEVELOPERS
+
+1.  SELECT * FROM Technologies;
+2.  SELECT * FROM Developers WHERE City IN (‘Hyderabad’, ‘Pune’);
+3.  SELECT * FROM Technologies WHERE Complexity = ‘High’;
+4.  SELECT TechName, Type FROM Technologies WHERE Type = ‘Programming’;
+5.  SELECT D.* FROM Developers D INNER JOIN Technologies T ON D.TechID =
+    T.TechID WHERE T.Complexity = ‘High’;
+6.  SELECT * FROM Developers WHERE DevName LIKE ‘%a%’;
+7.  SELECT * FROM Technologies WHERE Type LIKE ‘%Front%’;
+8.  SELECT * FROM Technologies WHERE Complexity = (SELECT
+    MIN(Complexity) FROM Technologies); NOTE: MIN() on text is
+    alphabetical, not a measure of complexity. To retrieve the lowest
+    complexity level, use: SELECT * FROM Technologies WHERE Complexity =
+    ‘Low’;
+9.  SELECT * FROM Developers WHERE TechID IN (SELECT TechID FROM
+    Technologies WHERE Type = ‘Frontend’);
+10. SELECT COUNT(DISTINCT Type) AS DistinctTypes FROM Technologies;
+11. SELECT COUNT(*) AS TotalTechnologies FROM Technologies;
+12. SELECT Type, COUNT(TechID) AS TechnologyCount FROM Technologies
+    GROUP BY Type;
+13. SELECT Type FROM Technologies GROUP BY Type HAVING COUNT(TechID) >
+    1;
+14. SELECT D.*, T.TechName, T.Type, T.Complexity FROM Developers D INNER
+    JOIN Technologies T ON D.TechID = T.TechID;
+15. SELECT T.*, D.DevID, D.DevName, D.City FROM Technologies T LEFT JOIN
+    Developers D ON T.TechID = D.TechID;
+16. SELECT D.*, T.TechName, T.Type, T.Complexity FROM Technologies T
+    RIGHT JOIN Developers D ON T.TechID = D.TechID;
+17. SELECT TechName FROM Technologies WHERE Type = ‘Cloud’ UNION SELECT
+    TechName FROM Technologies WHERE Type = ‘Database’;
+18. SELECT * FROM Technologies WHERE Complexity = ‘High’ UNION ALL
+    SELECT * FROM Technologies WHERE Complexity = ‘Medium’;
+19. SELECT * FROM Technologies WHERE Type <> ‘Programming’;
+20. SELECT * FROM Technologies ORDER BY CASE Complexity WHEN ‘High’ THEN
+    3 WHEN ‘Medium’ THEN 2 WHEN ‘Low’ THEN 1 END DESC;
+21. SELECT City, COUNT(*) AS DeveloperCount FROM Developers GROUP BY
+    City;
+22. SELECT City FROM Developers GROUP BY City HAVING COUNT(*) > 1;
+23. SELECT * FROM Technologies WHERE LENGTH(TechName) > (SELECT
+    AVG(LENGTH(TechName)) FROM Technologies); NOTE: The question appears
+    to contain a typo: it says COMPLEXITY > average LENGTH(TechName).
+    Complexity is text, while LENGTH() is numeric. The query above
+    interprets the intended comparison as technology-name length greater
+    than the average name length.
+24. SELECT * FROM Developers WHERE TechID IN (SELECT TechID FROM
+    Technologies WHERE Type IN (‘Cloud’, ‘Frontend’));
+25. SELECT * FROM Technologies WHERE Type NOT IN (‘Database’,
+    ‘Frontend’);
+
+ER DIAGRAM – SET 5 Entities and attributes: - TECHNOLOGIES(TechID [PK],
+TechName, Type, Complexity) - DEVELOPERS(DevID [PK], DevName, City,
+TechID [FK]) Relationship: - One TECHNOLOGY can be assigned to many
+DEVELOPERS. - Each DEVELOPER is assigned to one TECHNOLOGY in the
+supplied table. Cardinality: TECHNOLOGIES 1 : N DEVELOPERS. Diagram:
+TECHNOLOGIES(TechID PK, TechName, Type, Complexity) 1 ——– assigned to
+——– N DEVELOPERS(DevID PK, DevName, City, TechID FK)
+
+SET 6 – WEATHER STATION AND WEATHER READING
+
+1.  SELECT * FROM WeatherReading;
+2.  SELECT * FROM WeatherStation WHERE EstablishedYear < 2015;
+3.  SELECT * FROM WeatherReading WHERE Temperature BETWEEN 30 AND 35;
+4.  SELECT StationName, Location FROM WeatherStation WHERE Location IN
+    (‘Hyderabad’, ‘Chennai’);
+5.  SELECT * FROM WeatherReading WHERE Humidity > 75 AND Temperature <
+    32;
+6.  SELECT * FROM WeatherStation WHERE Location IN (‘Delhi’, ‘Mumbai’);
+7.  SELECT * FROM WeatherReading WHERE Temperature > (SELECT
+    AVG(Temperature) FROM WeatherReading);
+8.  SELECT * FROM WeatherStation WHERE Location IN (SELECT Location FROM
+    WeatherStation WHERE Location IN (‘Hyderabad’, ‘Bangalore’,
+    ‘Chennai’));
+9.  SELECT COUNT(DISTINCT Location) AS DistinctLocations FROM
+    WeatherStation;
+10. SELECT StationID, COUNT(ReadingID) AS ReadingCount FROM
+    WeatherReading GROUP BY StationID;
+11. SELECT StationID FROM WeatherReading GROUP BY StationID HAVING
+    AVG(Temperature) > 32;
+12. SELECT W.*, S.StationName, S.Location, S.EstablishedYear FROM
+    WeatherReading W INNER JOIN WeatherStation S ON W.StationID =
+    S.StationID;
+13. SELECT W.*, S.StationName, S.Location, S.EstablishedYear FROM
+    WeatherReading W LEFT JOIN WeatherStation S ON W.StationID =
+    S.StationID;
+14. SELECT S.*, W.ReadingID, W.Temperature, W.Humidity, W.Date FROM
+    WeatherReading W RIGHT JOIN WeatherStation S ON W.StationID =
+    S.StationID;
+15. SELECT * FROM WeatherReading WHERE Temperature > 33 UNION SELECT *
+    FROM WeatherReading WHERE Humidity > 75;
+16. SELECT * FROM WeatherReading WHERE Temperature > 33 UNION ALL
+    SELECT * FROM WeatherReading WHERE Humidity > 75;
+17. SELECT * FROM WeatherReading WHERE Temperature >= 30;
+18. SELECT * FROM WeatherReading ORDER BY Temperature DESC;
+19. SELECT MAX(Temperature) AS MaximumTemperature, MIN(Temperature) AS
+    MinimumTemperature, AVG(Temperature) AS AverageTemperature FROM
+    WeatherReading;
+20. SELECT * FROM WeatherStation WHERE EstablishedYear IN (2010, 2012,
+    2015);
+21. SELECT * FROM WeatherReading WHERE Temperature > ALL (SELECT
+    Temperature FROM WeatherReading WHERE Humidity > 80);
+22. SELECT * FROM WeatherReading WHERE Temperature > (SELECT
+    AVG(Temperature) FROM WeatherReading WHERE StationID = 101);
+23. SELECT * FROM WeatherReading WHERE Humidity BETWEEN 60 AND 80;
+24. SELECT * FROM WeatherReading WHERE Date LIKE ‘2025-10-%’;
+25. SELECT * FROM WeatherStation WHERE NOT Location = ‘Delhi’;
+26. SELECT * FROM WeatherStation WHERE StationName LIKE ‘%Track%’;
+27. SELECT StationID, SUM(Temperature) AS TotalTemperature FROM
+    WeatherReading GROUP BY StationID;
+28. SELECT StationID FROM WeatherReading GROUP BY StationID HAVING
+    AVG(Humidity) > 70;
+
+ER DIAGRAM – SET 6 Entities and attributes: - WEATHERSTATION(StationID
+[PK], StationName, Location, EstablishedYear) - WEATHERREADING(ReadingID
+[PK], StationID [FK], Temperature, Humidity, Date) Relationship: - One
+WEATHER STATION records many WEATHER READINGS. - Each WEATHER READING
+belongs to one WEATHER STATION. Cardinality: WEATHERSTATION 1 : N
+WEATHERREADING. Diagram: WEATHERSTATION(StationID PK, StationName,
+Location, EstablishedYear) 1 ——– records ——– N WEATHERREADING(ReadingID
+PK, StationID FK, Temperature, Humidity, Date)
+
+SET 7 – FLIGHTS AND PASSENGERS
+
+1.  SELECT * FROM Flights;
+2.  SELECT * FROM Passengers;
+3.  SELECT * FROM Passengers WHERE Age > 30;
+4.  SELECT * FROM Flights WHERE Price BETWEEN 4500 AND 5500;
+5.  SELECT * FROM Passengers WHERE PassengerName LIKE ‘A%’;
+6.  SELECT * FROM Passengers WHERE Age BETWEEN 25 AND 35;
+7.  SELECT * FROM Passengers WHERE Age > 30 AND FarePaid > 5000;
+8.  SELECT * FROM Passengers WHERE Age < 30 OR FarePaid < 5000;
+9.  SELECT * FROM Flights WHERE Destination IS NOT NULL;
+10. SELECT COUNT(*) AS TotalPassengers FROM Passengers;
+11. SELECT COUNT(DISTINCT FlightName) AS DistinctFlightNames FROM
+    Flights;
+12. SELECT FlightID, SUM(FarePaid) AS TotalFare FROM Passengers GROUP BY
+    FlightID;
+13. SELECT FlightID FROM Passengers GROUP BY FlightID HAVING
+    SUM(FarePaid) > 10000;
+14. SELECT MIN(FarePaid) AS MinimumFare FROM Passengers;
+15. SELECT MAX(FarePaid) AS MaximumFare FROM Passengers;
+16. SELECT SUM(FarePaid) AS TotalFareCollected FROM Passengers;
+17. SELECT AVG(FarePaid) AS AverageFare FROM Passengers;
+18. SELECT * FROM Flights ORDER BY Price ASC;
+19. SELECT * FROM Passengers ORDER BY FarePaid DESC;
+20. SELECT PassengerName FROM Passengers UNION SELECT ‘Dummy Passenger’
+    AS PassengerName;
+21. SELECT PassengerName FROM Passengers UNION ALL SELECT ‘Dummy
+    Passenger’ AS PassengerName;
+22. SELECT * FROM Flights WHERE FlightID NOT IN (SELECT FlightID FROM
+    Passengers);
+23. SELECT * FROM Passengers WHERE FarePaid = (SELECT MAX(FarePaid) FROM
+    Passengers);
+24. SELECT * FROM Passengers WHERE FarePaid > (SELECT AVG(FarePaid) FROM
+    Passengers);
+25. SELECT P.*, F.FlightName, F.Source, F.Destination, F.Price,
+    F.SeatsAvailable FROM Passengers P INNER JOIN Flights F ON
+    P.FlightID = F.FlightID;
+26. SELECT F.*, P.PassengerID, P.PassengerName, P.Age, P.BookingDate,
+    P.FarePaid FROM Flights F LEFT JOIN Passengers P ON F.FlightID =
+    P.FlightID;
+27. SELECT P.*, F.FlightName, F.Source, F.Destination, F.Price,
+    F.SeatsAvailable FROM Flights F RIGHT JOIN Passengers P ON
+    F.FlightID = P.FlightID;
+28. SELECT F.FlightID, F.FlightName, F.Source, F.Destination,
+    P.PassengerID, P.PassengerName, P.Age, P.BookingDate, P.FarePaid
+    FROM Flights F FULL OUTER JOIN Passengers P ON F.FlightID =
+    P.FlightID;
+29. SELECT F1.FlightID, F1.FlightName, F1.Source, F1.Destination,
+    F2.FlightID AS OtherFlightID, F2.FlightName AS OtherFlightName FROM
+    Flights F1 INNER JOIN Flights F2 ON F1.Source = F2.Source AND
+    F1.FlightID < F2.FlightID;
+30. SELECT F., P. FROM Flights F CROSS JOIN Passengers P;
+
+ER DIAGRAM – SET 7 Entities and attributes: - FLIGHTS(FlightID [PK],
+FlightName, Source, Destination, Price, SeatsAvailable) -
+PASSENGERS(PassengerID [PK], PassengerName, Age, FlightID [FK],
+BookingDate, FarePaid) Relationship: - One FLIGHT can have many
+PASSENGERS. - Each PASSENGER booking refers to one FLIGHT. Cardinality:
+FLIGHTS 1 : N PASSENGERS. Diagram: FLIGHTS(FlightID PK, FlightName,
+Source, Destination, Price, SeatsAvailable) 1 ——– booked by ——– N
+PASSENGERS(PassengerID PK, PassengerName, Age, FlightID FK, BookingDate,
+FarePaid)
+
+SET 8 – STUDENTS, COURSES AND ENROLLMENTS
+
+1.  SELECT * FROM Student WHERE dept = ‘CSE’;
+2.  SELECT * FROM Student WHERE marks BETWEEN 70 AND 90;
+3.  SELECT name, city FROM Student WHERE city IN (‘Hyderabad’,
+    ‘Chennai’);
+4.  SELECT course_name FROM Courses WHERE credits >= 4;
+5.  SELECT DISTINCT S.* FROM Student S INNER JOIN Enrollments E ON
+    S.student_id = E.student_id INNER JOIN Courses C ON E.course_id =
+    C.course_id WHERE S.gender = ‘F’ AND C.dept = ‘CSE’;
+6.  SELECT * FROM Student ORDER BY marks DESC;
+7.  SELECT * FROM Student ORDER BY marks DESC LIMIT 3;
+8.  SELECT * FROM Student WHERE age > 20 AND marks < 80;
+9.  SELECT * FROM Courses WHERE dept <> ‘MECH’;
+10. SELECT dept, AVG(marks) AS AverageMarks FROM Student GROUP BY dept;
+11. SELECT S.name, C.course_name FROM Student S INNER JOIN Enrollments E
+    ON S.student_id = E.student_id INNER JOIN Courses C ON E.course_id =
+    C.course_id;
+12. SELECT S.dept, COUNT(DISTINCT S.student_id) AS EnrolledStudentCount
+    FROM Student S INNER JOIN Enrollments E ON S.student_id =
+    E.student_id GROUP BY S.dept;
+13. SELECT S.* FROM Student S LEFT JOIN Enrollments E ON S.student_id =
+    E.student_id WHERE E.enroll_id IS NULL;
+14. SELECT C.course_name, S.name FROM Student S INNER JOIN Enrollments E
+    ON S.student_id = E.student_id INNER JOIN Courses C ON E.course_id =
+    C.course_id WHERE E.grade = ‘A’;
+15. SELECT S.name, C.course_name, C.credits FROM Student S INNER JOIN
+    Enrollments E ON S.student_id = E.student_id INNER JOIN Courses C ON
+    E.course_id = C.course_id;
+16. SELECT dept, AVG(marks) AS AverageMarks FROM Student GROUP BY dept;
+17. SELECT gender, COUNT(*) AS StudentCount FROM Student GROUP BY
+    gender;
+18. SELECT dept, MAX(marks) AS MaximumMarks, MIN(marks) AS MinimumMarks
+    FROM Student GROUP BY dept;
+19. SELECT C.course_name, COUNT(E.student_id) AS EnrolledCount FROM
+    Courses C LEFT JOIN Enrollments E ON C.course_id = E.course_id GROUP
+    BY C.course_id, C.course_name;
+20. SELECT dept FROM Student GROUP BY dept HAVING AVG(marks) > 75;
+21. SELECT * FROM Student WHERE marks > (SELECT AVG(marks) FROM
+    Student);
+22. SELECT * FROM Student WHERE dept = ‘CSE’ AND marks = (SELECT
+    MAX(marks) FROM Student WHERE dept = ‘CSE’);
+23. SELECT * FROM Courses C WHERE NOT EXISTS (SELECT 1 FROM Enrollments
+    E WHERE E.course_id = C.course_id AND E.grade = ‘A’);
+24. SELECT S.* FROM Student S INNER JOIN Enrollments E ON S.student_id =
+    E.student_id GROUP BY S.student_id, S.name, S.dept, S.age, S.gender,
+    S.marks, S.city HAVING COUNT(E.course_id) > 1;
+25. SELECT dept FROM Student WHERE marks = (SELECT MIN(marks) FROM
+    Student);
+26. SELECT MAX(marks) AS SecondHighestMarks FROM Student WHERE marks <
+    (SELECT MAX(marks) FROM Student);
+27. SELECT city, COUNT(*) AS StudentCount FROM Student WHERE marks > 70
+    GROUP BY city;
+28. SELECT S.name, S.dept, C.course_name, C.dept AS CourseDepartment
+    FROM Student S INNER JOIN Enrollments E ON S.student_id =
+    E.student_id INNER JOIN Courses C ON E.course_id = C.course_id WHERE
+    S.dept = C.dept;
+29. SELECT S.name, COALESCE(E.grade, ‘Not Enrolled’) AS Grade FROM
+    Student S LEFT JOIN Enrollments E ON S.student_id = E.student_id;
+30. DELETE FROM Enrollments WHERE grade = ‘C’ AND semester < 5;
+
+ER DIAGRAM – SET 8 Entities and attributes: - STUDENT(student_id [PK],
+name, dept, age, gender, marks, city) - COURSE(course_id [PK],
+course_name, dept, credits) - ENROLLMENT(enroll_id [PK], student_id
+[FK], course_id [FK], semester, grade) Relationships: - One STUDENT can
+have many ENROLLMENTS. - One COURSE can have many ENROLLMENTS. - Each
+ENROLLMENT belongs to one STUDENT and one COURSE. - STUDENT and COURSE
+have a many-to-many relationship, resolved using the ENROLLMENT
+associative entity. Cardinalities: - STUDENT 1 : N ENROLLMENT - COURSE 1
+: N ENROLLMENT - STUDENT M : N COURSE (through ENROLLMENT) Diagram:
+STUDENT(student_id PK, name, dept, age, gender, marks, city) 1 ——– has
+——– N ENROLLMENT(enroll_id PK, student_id FK, course_id FK, semester,
+grade) N ——– for ——– 1 COURSE(course_id PK, course_name, dept, credits)
+
+IMPORTANT SQL NOTES
+
+1.  JOIN: INNER JOIN returns matching rows. LEFT JOIN returns every row
+    from the left table plus matching rows from the right. RIGHT JOIN
+    does the reverse.
+2.  GROUP BY is used with aggregate functions such as COUNT, SUM and
+    AVG. HAVING filters groups; WHERE filters rows before grouping.
+3.  UNION removes duplicate rows. UNION ALL keeps duplicates. Both
+    SELECT statements must return the same number of columns with
+    compatible data types.
+4.  IN checks whether a value matches any value in a list or subquery.
+    ALL requires the comparison to be true for every value returned.
+5.  A foreign key is shown in the ER descriptions because the second
+    table contains the matching ID. The PDF says some table pairs are
+    maintained without actual foreign-key constraints; the joins still
+    work using matching ID values.
+6.  Set 5, Q8 has a data-type/logic issue: MIN(Complexity) on text
+    compares alphabetically, not by Low/Medium/High ranking. Use
+    Complexity = ‘Low’ for the intended lowest complexity.
+7.  Set 5, Q23 has a mismatch in the question: Complexity is text, but
+    AVG(LENGTH(TechName)) is numeric. The provided corrected
+    interpretation compares the length of each technology name with the
+    average technology-name length.
+8.  Set 6, Q17 asks for all readings except those with Temperature < 30;
+    this is equivalent to Temperature >= 30.
+9.  Set 7, Q24 is labelled “Multi Row Subquery” in the paper, but
+    comparing against AVG() returns a single value. The query uses the
+    average fare as requested.
+10. Set 8, Q7 uses LIMIT 3 (MySQL/PostgreSQL). In SQL Server, use SELECT
+    TOP 3 * … ORDER BY marks DESC.
+11. Set 8, Q26 returns the second-highest DISTINCT marks value. If the
+    highest marks are tied, it still finds the next lower distinct
+    value.
+12. Set 8, Q12 counts distinct enrolled students by department. This
+    avoids counting the same student more than once if they have
+    multiple enrollments.
